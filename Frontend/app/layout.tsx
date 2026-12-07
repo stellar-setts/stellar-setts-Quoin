@@ -16,9 +16,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Quoin — Trusted construction cost intelligence.",
+  title: "stellar-setts-Quoin — Trusted construction cost intelligence.",
   description:
-    "Quoin helps clients compare quantity surveyors, benchmark rates, and seal estimates on the Stellar Network.",
+    "stellar-setts-Quoin helps clients compare quantity surveyors, benchmark rates, and seal estimates on the Stellar Network.",
 };
 
 export default function RootLayout({

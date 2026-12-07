@@ -1,8 +1,8 @@
 {
-  "name": "@quoin/api",
+  "name": "@stellar-setts-Quoin/api",
   "version": "0.1.0",
-  "description": "Quoin API backend",
-  "author": "Quoin",
+  "description": "stellar-setts-Quoin API backend",
+  "author": "stellar-setts-Quoin",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {

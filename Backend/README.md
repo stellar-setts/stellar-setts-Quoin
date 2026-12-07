@@ -1,13 +1,9 @@
-Quoin Backend
-🚀 Quoin Backend — Construction cost trust layer API
-
-Quoin Backend is the server-side application powering the Quoin marketplace, a trusted construction-cost platform built on the Stellar blockchain ecosystem. It is designed for clients, quantity surveyors, and project stakeholders who need secure authentication, AI-assisted estimation workflows, transparent rate comparators, and verifiable on-chain cost records.
-
-This backend manages authentication, project workflows, AI integrations, rate data, and blockchain interactions while exposing REST APIs and WebSocket gateways consumed by the Quoin hub and partner services.
-
+stellar-setts-Quoin Backend
+🚀 stellar-setts-Quoin Backend — Construction cost trust layer API
+stellar-setts-Quoin Backend is the server-side application powering the stellar-setts-Quoin marketplace, a trusted construction-cost platform built on the Stellar blockchain ecosystem. It is designed for clients, quantity surveyors, and project stakeholders who need secure authentication, AI-assisted estimation workflows, transparent rate comparators, and verifiable on-chain cost records.
+This backend manages authentication, project workflows, AI integrations, rate data, and blockchain interactions while exposing REST APIs and WebSocket gateways consumed by the stellar-setts-Quoin hub and partner services.
 🚀 Overview
-Quoin is designed to improve trust and transparency in construction-cost decisions by combining:
-
+stellar-setts-Quoin is designed to improve trust and transparency in construction-cost decisions by combining:
 A crypto learning academy with structured courses and quizzes
 An AI-powered assistant with text and voice guidance
 A social crypto network with posts, comments, and interactions
@@ -15,9 +11,8 @@ Real-time messaging for one-on-one and group discussions
 On-chain trading tools integrated with Stellar wallets
 Live market news and insights powered by AI
 The backend is responsible for securely managing the core application logic, database interactions, and blockchain integrations.
-
 🧠 Core Features
-🤖 Quoin Copilot
+🤖 stellar-setts-Quoin Copilot
 Text & voice-based AI crypto mentor
 Explains trading strategies, blockchain concepts, and Stellar-specific tools
 Provides market insights & educational guidance (not financial advice)
@@ -59,76 +54,57 @@ Infrastructure
 Docker for containerization
 AWS / Railway / Render for backend hosting
 Vercel for frontend deployment
-💎 Why Quoin Works
+💎 Why stellar-setts-Quoin Works
 Instantly signals AI intelligence
 Strong connection to Stellar blockchain
 Easy to market & brand
 Scales to mobile apps, APIs, and future tools
 Credible to investors and partners
 ⚡ Getting Started
-
 ✅ Requirements
-
 - Node.js v18+
 - PostgreSQL
 - Redis
 - npm or pnpm
-
 📦 Installation
-
 ```bash
-git clone https://github.com/your-org/quoin
-cd quoin/Backend
+git clone https://github.com/stellar-setts/stellar-setts-Quoin
+cd stellar-setts-Quoin/Backend
 npm install
 ```
-
 🔐 Secrets Management
-
 This project uses **HashiCorp Vault** for secure secrets management. Secrets are NOT stored in the repository.
-
 **Quick Start:**
-
 1. **Local Development with Vault:**
-   ```bash
-   # Start Vault dev server (in a separate terminal)
-   vault server -dev
-   
-   # In another terminal, provision development secrets
-   export VAULT_ADDR='http://localhost:8200'
-   export VAULT_TOKEN='devroot'
-   ./scripts/vault/provision-dev.sh
-   ```
-
+```bash
+# Start Vault dev server (in a separate terminal)
+vault server -dev
+# In another terminal, provision development secrets
+export VAULT_ADDR='http://localhost:8200'
+export VAULT_TOKEN='devroot'
+./scripts/vault/provision-dev.sh
+```
 2. **Local Development with .env.local:**
-   ```bash
-   # Create .env.local (ignored by git)
-   cp .env.example .env.local
-   # Edit .env.local with your development secrets
-   ```
-
+```bash
+# Create .env.local (ignored by git)
+cp .env.example .env.local
+# Edit .env.local with your development secrets
+```
 **For detailed setup instructions, see:**
 - [Local Secrets Setup Guide](./docs/LOCAL_SECRETS_SETUP.md)
 - [Secrets Management Strategy](./docs/SECRETS_MANAGEMENT.md)
 - [Vault Client Implementation](./docs/VAULT_CLIENT_NODEJS.md)
-
 ⚠️ **SECURITY**: Never commit real secrets to the repository. See [.gitignore](.gitignore) for ignored files.
-
 ▶ Run Development Server npm run start:dev
-
 ▶ Run Development Server npm run start:dev
-
 🧪 Testing npm run test npm run test:e2e
-
 ---
-
 ## API Reference
-
 The NestJS Swagger document is generated from the current controllers and is
 available at **`/api/docs`** while the backend is running. It includes operation
 details, request schemas, and authorization requirements. The following route
 index reflects the currently registered HTTP endpoints; parameters such as
 `:id` are path parameters.
-
 | Base path | Methods and routes |
 |-----------|--------------------|
 | `/` | `GET /` |
@@ -145,19 +121,15 @@ index reflects the currently registered HTTP endpoints; parameters such as
 | `/audit` | `GET /verify` |
 | `/secrets` | `POST /rotate`, `GET /rotatable`, `GET /status` |
 | `/metrics` | `GET /` |
-
 ### Rate limiting
-
 The current limits are defined in `src/throttle/throttle.constants.ts` and are
 code-configured (there are no rate-limit environment variables):
-
 | Scope | Requests | Window |
 |-------|----------|--------|
 | Auth routes (`/auth`) | 5 | 60 seconds |
 | All other HTTP routes | 100 | 60 seconds |
 | Market (reserved constant) | 60 | 60 seconds |
 | Chat (reserved constant) | 30 | 60 seconds |
-
 The guard currently applies the auth limit to paths containing `/auth` and the
 global limit to every other HTTP path. The market and chat constants are not
 selected by the guard yet. Counters are per route path and use the authenticated
@@ -166,31 +138,23 @@ user ID when available, otherwise the request IP. Responses include
 After three exceeded-limit requests, the identifier is temporarily banned;
 the ban duration follows `60 × 2^(violation count - 1)` seconds (four minutes
 at the third violation).
-
 ### Redis command connections
-
 The shared Redis command client maintains at least 5 connections and can grow
 to 200 concurrent connections. Pub/Sub clients remain dedicated connections.
 These pool bounds are configured in `src/redis/redis.service.ts`.
-
 ## 📐 API Error Contract (issue #827)
-
-All responses from the Quoin API follow a **consistent envelope shape**, whether the call succeeds or fails. This makes it simple for frontend clients and third-party consumers to handle responses uniformly.
-
+All responses from the stellar-setts-Quoin API follow a **consistent envelope shape**, whether the call succeeds or fails. This makes it simple for frontend clients and third-party consumers to handle responses uniformly.
 ### ✅ Success Envelope
-
 Every successful response is wrapped in:
-
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "data": { ... },
-  "timestamp": "2026-07-18T01:50:00.000Z",
-  "path": "/auth/me"
+"success": true,
+"statusCode": 200,
+"data": { ... },
+"timestamp": "2026-07-18T01:50:00.000Z",
+"path": "/auth/me"
 }
 ```
-
 | Field | Type | Description |
 |-------|------|-------------|
 | `success` | `boolean` | Always `true` for 2xx responses |
@@ -198,23 +162,19 @@ Every successful response is wrapped in:
 | `data` | `any` | The actual response payload |
 | `timestamp` | `string` (ISO-8601) | Server time when the response was produced |
 | `path` | `string` | The request path |
-
 ### ❌ Error Envelope
-
 Every error response uses this shape:
-
 ```json
 {
-  "success": false,
-  "statusCode": 404,
-  "errorCode": "WORKFLOW_NOT_FOUND",
-  "message": "Workflow '123' not found",
-  "details": null,
-  "timestamp": "2026-07-18T01:50:00.000Z",
-  "path": "/admin/workflows/123"
+"success": false,
+"statusCode": 404,
+"errorCode": "WORKFLOW_NOT_FOUND",
+"message": "Workflow '123' not found",
+"details": null,
+"timestamp": "2026-07-18T01:50:00.000Z",
+"path": "/admin/workflows/123"
 }
 ```
-
 | Field | Type | Description |
 |-------|------|-------------|
 | `success` | `boolean` | Always `false` for error responses |
@@ -224,9 +184,7 @@ Every error response uses this shape:
 | `details` | `any \| null` | Optional structured details (e.g. validation field errors) |
 | `timestamp` | `string` (ISO-8601) | Server time when the error occurred |
 | `path` | `string` | The request path where the error occurred |
-
 ### 🔑 Error Code Reference
-
 | `errorCode` | HTTP Status | When it occurs |
 |-------------|-------------|----------------|
 | `INTERNAL_SERVER_ERROR` | 500 | Unhandled / unexpected exception |
@@ -250,183 +208,144 @@ Every error response uses this shape:
 | `WALLET_NOT_FOUND` | 404 | Wallet address not found |
 | `WALLET_ALREADY_BOUND` | 409 | Wallet is already bound to an account |
 | `WALLET_LAST_BOUND` | 400 | Cannot unbind the only wallet on the account |
-
 ### 📌 Examples for Frontend Consumers
-
 #### Example 1 — Authentication (wallet login)
-
 ```http
 POST /auth/wallet/login
 Content-Type: application/json
-
 { "publicKey": "GABC...", "signature": "...", "nonce": "..." }
 ```
-
 **Success (200):**
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "data": {
-    "accessToken": "eyJ...",
-    "refreshToken": "eyJ...",
-    "user": {
-      "id": "uuid",
-      "email": null,
-      "username": null,
-      "createdAt": "2026-07-18T01:50:00.000Z"
-    }
-  },
-  "timestamp": "2026-07-18T01:50:00.000Z",
-  "path": "/auth/wallet/login"
+"success": true,
+"statusCode": 200,
+"data": {
+"accessToken": "eyJ...",
+"refreshToken": "eyJ...",
+"user": {
+"id": "uuid",
+"email": null,
+"username": null,
+"createdAt": "2026-07-18T01:50:00.000Z"
+}
+},
+"timestamp": "2026-07-18T01:50:00.000Z",
+"path": "/auth/wallet/login"
 }
 ```
-
 **Invalid signature (401):**
 ```json
 {
-  "success": false,
-  "statusCode": 401,
-  "errorCode": "INVALID_SIGNATURE",
-  "message": "Invalid wallet signature",
-  "details": null,
-  "timestamp": "2026-07-18T01:50:00.000Z",
-  "path": "/auth/wallet/login"
+"success": false,
+"statusCode": 401,
+"errorCode": "INVALID_SIGNATURE",
+"message": "Invalid wallet signature",
+"details": null,
+"timestamp": "2026-07-18T01:50:00.000Z",
+"path": "/auth/wallet/login"
 }
 ```
-
 #### Example 2 — Workflow not found (404)
-
 ```http
 GET /admin/workflows/does-not-exist
 Authorization: Bearer eyJ...
 ```
-
 ```json
 {
-  "success": false,
-  "statusCode": 404,
-  "errorCode": "WORKFLOW_NOT_FOUND",
-  "message": "Workflow 'does-not-exist' not found",
-  "details": null,
-  "timestamp": "2026-07-18T01:50:00.000Z",
-  "path": "/admin/workflows/does-not-exist"
+"success": false,
+"statusCode": 404,
+"errorCode": "WORKFLOW_NOT_FOUND",
+"message": "Workflow 'does-not-exist' not found",
+"details": null,
+"timestamp": "2026-07-18T01:50:00.000Z",
+"path": "/admin/workflows/does-not-exist"
 }
 ```
-
 #### Example 3 — Validation failure (400)
-
 ```http
 POST /auth/nonce
 Content-Type: application/json
-
 {}
 ```
-
 ```json
 {
-  "success": false,
-  "statusCode": 400,
-  "errorCode": "VALIDATION_ERROR",
-  "message": "publicKey should not be empty",
-  "details": ["publicKey should not be empty"],
-  "timestamp": "2026-07-18T01:50:00.000Z",
-  "path": "/auth/nonce"
+"success": false,
+"statusCode": 400,
+"errorCode": "VALIDATION_ERROR",
+"message": "publicKey should not be empty",
+"details": ["publicKey should not be empty"],
+"timestamp": "2026-07-18T01:50:00.000Z",
+"path": "/auth/nonce"
 }
 ```
-
 #### Example 4 — Rate limit exceeded (429)
-
 ```json
 {
-  "success": false,
-  "statusCode": 429,
-  "errorCode": "RATE_LIMIT_EXCEEDED",
-  "message": "Too many requests. Please slow down.",
-  "details": { "retryAfter": "2026-07-18T01:51:00.000Z" },
-  "timestamp": "2026-07-18T01:50:00.000Z",
-  "path": "/auth/wallet/login"
+"success": false,
+"statusCode": 429,
+"errorCode": "RATE_LIMIT_EXCEEDED",
+"message": "Too many requests. Please slow down.",
+"details": { "retryAfter": "2026-07-18T01:51:00.000Z" },
+"timestamp": "2026-07-18T01:50:00.000Z",
+"path": "/auth/wallet/login"
 }
 ```
-
 #### Example 5 — Insufficient role (403)
-
 ```json
 {
-  "success": false,
-  "statusCode": 403,
-  "errorCode": "INSUFFICIENT_ROLE",
-  "message": "Required role: admin or superadmin. User has: user",
-  "details": null,
-  "timestamp": "2026-07-18T01:50:00.000Z",
-  "path": "/admin/audit-logs"
+"success": false,
+"statusCode": 403,
+"errorCode": "INSUFFICIENT_ROLE",
+"message": "Required role: admin or superadmin. User has: user",
+"details": null,
+"timestamp": "2026-07-18T01:50:00.000Z",
+"path": "/admin/audit-logs"
 }
 ```
-
 ### 🛠 Implementation Details
-
 The error pipeline is composed of three pieces registered globally in `main.ts`:
-
-1. **`HttpExceptionFilter`** (`src/common/filters/http-exception.filter.ts`)  
-   Catches all exceptions and serialises them into the error envelope.  
-   Handles `ApiError` sub-classes (typed domain errors), generic `HttpException` (NestJS), and unknown errors (→ 500).
-
-2. **`ResponseEnvelopeInterceptor`** (`src/common/interceptors/response-envelope.interceptor.ts`)  
-   Wraps every successful controller response in the success envelope.
-
-3. **`ApiError` + sub-classes** (`src/common/exceptions/api-error.exception.ts`)  
-   Base class extending `HttpException`.  
-   Every domain-specific exception (e.g. `WorkflowNotFoundError`, `InvalidSignatureError`) extends it and carries a typed `ApiErrorCode`.
-
+1. **`HttpExceptionFilter`** (`src/common/filters/http-exception.filter.ts`)
+Catches all exceptions and serialises them into the error envelope.
+Handles `ApiError` sub-classes (typed domain errors), generic `HttpException` (NestJS), and errors (→ 500).
+2. **`ResponseEnvelopeInterceptor`** (`src/common/interceptors/response-envelope.interceptor.ts`)
+Wraps every successful controller response in the success envelope.
+3. **`ApiError` + sub-classes** (`src/common/exceptions/api-error.exception.ts`)
+Base class extending `HttpException`.
+Every domain-specific exception (e.g. `WorkflowNotFoundError`, `InvalidSignatureError`) extends it and carries a typed `ApiErrorCode`.
 **To create a new domain error:**
 ```typescript
 import { ApiError, ApiErrorCode } from '../common/exceptions/api-error.exception';
-
 // Directly:
 throw new ApiError(HttpStatus.CONFLICT, ApiErrorCode.CONFLICT, 'Slot already booked');
-
 // Or create a named sub-class in api-error.exception.ts:
 export class SlotAlreadyBookedError extends ApiError {
-  constructor() {
-    super(HttpStatus.CONFLICT, ApiErrorCode.CONFLICT, 'Slot already booked');
-  }
+constructor {
+super(HttpStatus.CONFLICT, ApiErrorCode.CONFLICT, 'Slot already booked');
+}
 }
 ```
-
 ---
-
 🤝 Contributing The first step is to Fork the repository then you Create a feature branch Commit your changes git pull latest changes to avoid conflicts Submit a pull request Issues and feature requests are welcome.
-
 🗄️ Database & Migrations Workflow
-
 Para garantizar la integridad de los datos y la consistencia entre entornos, este proyecto utiliza **TypeORM Migrations** y **Docker**.
-
 1. Infraestructura Local
 Levanta la base de datos PostgreSQL utilizando el contenedor preconfigurado:
 bash
 docker-compose up -d
-
 Nota: La base de datos está mapeada al puerto 5433 para evitar conflictos con instalaciones locales preexistentes.
-
 2. Comandos de Migración
 Utiliza estos scripts para gestionar el esquema de la base de datos sin usar synchronize: true:
-
 Generar Migración: (Ejecutar después de modificar una entidad .entity.ts)
-
 Bash
 npm run migration:generate -- src/database/migrations/NombreDeLaMigracion
 Aplicar Migraciones: (Sincroniza tu base de datos local con los últimos cambios)
-
 Bash
 npm run migration:run
 Revertir Cambios: (Deshace la última migración aplicada)
-
 Bash
 npm run migration:revert
-
-3. Buenas Prácticas 
+3. Buenas Prácticas
 Nunca modifiques manualmente las tablas en la base de datos; usa siempre archivos de migración.
-
 Revisa el archivo generado en src/database/migrations/ antes de hacer commit para asegurar que el SQL es el esperado.
-
 Asegúrate de que tu archivo .env apunte al puerto 5433 si usas el entorno Docker provisto.

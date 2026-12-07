@@ -17,7 +17,7 @@ export default function Hero() {
           </h1>
 
           <p className="text-base leading-relaxed text-white sm:text-lg">
-            Quoin is the construction-cost trust layer, helping clients compare quantity surveyors, benchmark rates, and seal estimates with cryptographic proof.
+            stellar-setts-Quoin is the construction-cost trust layer, helping clients compare quantity surveyors, benchmark rates, and seal estimates with cryptographic proof.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-1">
@@ -39,7 +39,7 @@ export default function Hero() {
         <div className="relative flex items-center justify-center lg:justify-end">
           <Image
             src="/images/heroImage.png"
-            alt="Quoin assistant"
+            alt="stellar-setts-Quoin assistant"
             width={500}
             height={500}
             className="h-auto w-full max-w-sm object-contain lg:max-w-md xl:max-w-lg"
